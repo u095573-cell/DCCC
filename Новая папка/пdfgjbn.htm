@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Comics Universe</title>
+    <style>
+        /* Reset и базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial Black', 'Helvetica Neue', sans-serif;
+            background-color: #1c1c1c;
+            color: white;
+            text-transform: uppercase;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Навигация */
+        nav {
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            padding: 15px 50px;
+            border-bottom: 3px solid #0282f9;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background-color: #0282f9;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            margin-right: 30px;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.85rem;
+            transition: color 0.3s, transform 0.3s;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: #0282f9;
+            transform: translateY(-2px);
+        }
+
+        .nav-links {
+            display: flex;
+            flex: 1;
+            justify-content: flex-start;
+        }
+
+        .nav-user {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .user-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 20px;
+            cursor: pointer;
+        }
+
+        /* Герой-секция */
+        .hero {
+            height: 450px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://static.dc.com/2026-01/2026_01_21_Ranking-Rogues_Marquee_3x1.jpg?w=2400') center/cover;
+            display: flex;
+            align-items: flex-end;
+            padding: 60px 50px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #0282f9;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Контейнер карточек */
+        .container {
+            padding: 60px 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            flex: 1;
+        }
+
+        .card {
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: #0d0d0d;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(2, 130, 249, 0.3);
+        }
+
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .card-subtitle {
+            font-size: 0.7rem;
+            color: #aaa;
+            text-transform: none;
+            margin-bottom: 10px;
+        }
+
+        .card-badge {
+            display: inline-block;
+            background-color: #0282f9;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            margin-top: 5px;
+        }
+
+        /* Кнопка загрузки */
+        .load-more {
+            display: block;
+            width: 220px;
+            margin: 40px auto 60px;
+            padding: 12px 20px;
+            background-color: #0282f9;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: background-color 0.3s, transform 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .load-more:hover {
+            background-color: #0266c8;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(2, 130, 249, 0.4);
+        }
+
+        /* Футер (описание внизу) */
+        footer {
+            background-color: #000;
+            padding: 60px 50px 30px;
+            border-top: 3px solid #0282f9;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: #0282f9;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-section p {
+            text-transform: none;
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+            text-transform: none;
+        }
+
+        .footer-links a:hover {
+            color: #0282f9;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background-color: #0282f9;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.8rem;
+            text-transform: none;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+            }
+            
+            .nav-links {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav a {
+                margin: 5px 10px;
+                font-size: 0.75rem;
+            }
+            
+            .hero {
+                padding: 40px 20px;
+                height: 350px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 40px 20px;
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            
+            footer {
+                padding: 40px 20px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">DC</div>
+    <div class="nav-links">
+        <a href="#">Characters</a>
+        <a href="#">Comics</a>
+        <a href="#">Movies</a>
+        <a href="#">TV</a>
+        <a href="#">Games</a>
+        <a href="#">News</a>
+        <a href="#">Shop</a>
+    </div>
+    <div class="nav-user">
+        <a href="#">Sign In</a>
+        <div class="user-icon">
+            <span>👤</span>
+        </div>
+    </div>
+</nav>
+
+<div class="hero">
+    <div>
+        <h1>Current Series</h1>
+        <div class="hero-subtitle">Explore the latest from DC Universe</div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+        <div class="card-img"><img src="https://yandex-images.clstorage.net/daK5R3180/6ea56bIEkZbD/I9ITq44y0vPF9Pre17Qu1pSarNsDAQgYeauLYaVSEU1MzvqiBD6GX2B7GdWuU3gUVE0-IRV9r3B0IZ-WpUHH9rL215-_5xendDBOHqckbyIlTizfcsQoqQgeLqGFRNeqC_mcxYd8Ibhnv-yle3MJ1dAJiPfUSOknQWNNRYIy1-CycIG6K6AwIJB32K6lpr_SRVn_T8DGOgoODYj1ohfnCqlLbqdmf-FqJtzu53kTS2PRGJn201m4hFNjHdQiwQQiQ8KRG-tRk6JzVdm9VoV_0BfoXt6yx_hKnFyJl4Ll9Xr4SM0k5w5j2rcv_5fqYBsxYFt55DFau4SAUN2kAJK3QxHToxvq4xBywoV4XVRmztHlCO0dwWdZyI8fihbyp3SLGnmtZ4f_gbn2fj41imBbUcGaORQTCgl1ccOtF_HwhpECs1MJ63AT8mOHCUwXtmwxNsrd7FLla4leD7jkYjW1yomozFVmrAHrhC_dhggB2xOTCBs0wDvapoBiL1eCw2VR4oDyOpmwUkJgdMjfRxUdkgbrrOxglshI7F75NIFGVnrLqW4WN9-x2_UtPcTrw9iAUsr7pNAKaSSAIXymQELHcmCg4QmqoDBz0wcLjGdnbwK3216_kOVaqh1u-nYyRXaKSav-pRSvwtpUbCyHK5MqApGJqfewWLlHs8LstoFTR-Ph0mOr2BFRgKCU-201FmxTB0mffaP2mjocP5nGssYWa4sqvyUnbYOahf3dNphCazKji0vHoPgLZLJz_0eR80WTk6Iw6knwsSHzNitstScPodRpzh8iturLnt-oRaL0JAmJ-i4nl93zG9VPHlSrIQqiQsi7NMKbqxRQQJ22svAHkZKCwioo4KLAclQbjhU2XADX-l7_syY52y3sOGaDJbbZi5ufxuZv8ruEzp7XuBJpwpPI6YbzKIo0sTHM56AyhjKwwHCqKcLiwNJm-B-llj2TJEovbTO3yjl8vgr2M" alt="Batman"></div>
+        <div class="card-content">
+            <div class="card-title">Batman: Dark Knight</div>
+            <div class="card-subtitle">Gotham's protector faces his darkest fears</div>
+            <span class="card-badge">New Issue</span>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-img"><img src="https://imgcdn.stablediffusionweb.com/2024/10/5/1827b8b7-afe6-42f1-8ba9-02caf793817e.jpg" alt="Superman"></div>
+        <div class="card-content">
+            <div class="card-title">Superman: Son of Kal-El</div>
+            <div class="card-subtitle">Jonathan Kent embraces his legacy</div>
+            <span class="card-badge">Bestseller</span>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-img"><img src="https://static0.cbrimages.com/wordpress/wp-content/uploads/2021/12/Wonder-Woman-Destroys-the-Justice-League.jpg?w=1200&h=675&fit=crop" alt="Wonder Woman"></div>
+        <div class="card-content">
+            <div class="card-title">Wonder Woman</div>
+            <div class="card-subtitle">Amazonian warrior in a new era</div>
+            <span class="card-badge">Classic</span>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-img"><img src="https://static0.srcdn.com/wordpress/wp-content/uploads/2024/03/green-lantern-and-swamp-thing-s-chest-glowing-with-symbol-dc.jpg?w=1200&amp;h=675&amp;fit=crop" alt="Green Lantern"></div>
+        <div class="card-content">
+            <div class="card-title">Green Lantern</div>
+            <div class="card-subtitle">Willpower against cosmic threats</div>
+            <span class="card-badge">Space Epic</span>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-img"><img src="https://static0.srcdn.com/wordpress/wp-content/uploads/2022/08/Nightwing-Just-Topped-Every-Team-Up-Hes-Ever-Had-Featured.jpg?w=1600&amp;h=900&amp;fit=crop" alt="Nightwing"></div>
+        <div class="card-content">
+            <div class="card-title">Nightwing</div>
+            <div class="card-subtitle">Blüdhaven's guardian soars</div>
+            <span class="card-badge">Fan Favorite</span>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-img"><img src="https://i.ytimg.com/vi/p2dkcWVCyII/maxresdefault.jpg" alt="The Flash"></div>
+        <div class="card-content">
+            <div class="card-title">The Flash</div>
+            <div class="card-subtitle">Speed Force adventures continue</div>
+            <span class="card-badge">Speed Reading</span>
+        </div>
+    </div>
+</div>
+
+<button class="load-more">LOAD MORE</button>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>About DC Universe</h3>
+            <p>DC Comics is one of the largest and oldest American comic book publishers. The DC Universe features iconic superheroes including Batman, Superman, Wonder Woman, Green Lantern, The Flash, Aquaman, and many others. Since its inception in 1934, DC has created some of the most recognizable characters in global pop culture.</p>
+            <p>Explore our vast collection of comics, graphic novels, movies, TV shows, and merchandise.</p>
+        </div>
+        
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="#">DC Characters Encyclopedia</a></li>
+                <li><a href="#">Latest Comic Releases</a></li>
+                <li><a href="#">DC Movies & TV Schedule</a></li>
+                <li><a href="#">DC Shop & Merchandise</a></li>
+                <li><a href="#">DC Community Forums</a></li>
+                <li><a href="#">DC Insider Membership</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h3>Connect With Us</h3>
+            <p>Stay updated with the latest from the DC Universe:</p>
+            <div class="footer-social">
+                <div class="social-icon">F</div>
+                <div class="social-icon">T</div>
+                <div class="social-icon">I</div>
+                <div class="social-icon">YT</div>
+            </div>
+            <p style="margin-top: 20px;">Subscribe to our newsletter for exclusive content and early access.</p>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>DC COMICS &copy; 2024. ALL RIGHTS RESERVED.</p>
+        <p>All related characters and elements are trademarks of DC Comics.</p>
+        <p style="margin-top: 10px;"><a href="#" style="color: #0282f9;">Privacy Policy</a> | <a href="#" style="color: #0282f9;">Terms of Use</a> | <a href="#" style="color: #0282f9;">Cookie Settings</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
+    
+</body>
+</html>
